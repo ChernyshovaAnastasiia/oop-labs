@@ -191,8 +191,15 @@ int main() {
                 arr = newArr;
                 size = newSize;
 
-                cout << "Успішно прочитано " << size
+                cout << "\nУспішно прочитано " << size
                     << " об'єктів із packages.dat.\n";
+
+                cout << "\nМАСИВ ОБ'ЄКТІВ ІЗ БІНАРНОГО ФАЙЛУ\n";
+                printTableHeader();
+
+                for (int i = 0; i < size; i++) {
+                    (*(arr + i)).show(i + 1);
+                }
 
                 break;
             }
