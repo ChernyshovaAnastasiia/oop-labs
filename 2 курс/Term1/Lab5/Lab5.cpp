@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include <windows.h>
 #include "Number.h"
+#include "StlTasks.h"
 using namespace std;
 
 int main() {
@@ -16,16 +17,32 @@ int main() {
 
     int intCount = 0;
     int doubleCount = 0;
+    StlTasks stlTasks;
     int choice = -1;
 
     while (choice != 0) {
         try {
-            cout << "\nМЕНЮ (Завдання 5.1):\n";
+
+            cout << "\n============================================\n";
+            cout << "          ЗАВДАННЯ 5.1. ШАБЛОНИ\n";
+            cout << "============================================\n";
             cout << "1. Завантажити тестові дані з numbers.txt\n";
             cout << "2. Вивести масиви чисел\n";
             cout << "3. Перевірити Number<int>\n";
             cout << "4. Перевірити Number<double>\n";
+
+            cout << "\n============================================\n";
+            cout << "       ЗАВДАННЯ 5.2. КОНТЕЙНЕРИ STL\n";
+            cout << "============================================\n";
+            cout << "5. Завантажити дані STL з stl_data.txt\n";
+            cout << "6. Перевірити дублікати у vector\n";
+            cout << "7. Замінити від'ємні елементи list\n";
+            cout << "8. Знайти студентів за оцінкою в map\n";
+
+            cout << "\n============================================\n";
             cout << "0. Вихід\n";
+            cout << "============================================\n";
+
             cout << "Оберіть дію: ";
 
             string line;
@@ -189,6 +206,128 @@ int main() {
                 sum.show();
 
                 cout << endl;
+                break;
+            }
+
+            case 5: {
+                stlTasks.loadFromFile("stl_data.txt");
+
+                cout << "\nДАНІ STL УСПІШНО ЗАВАНТАЖЕНО\n";
+                cout << "Елементів vector: "
+                    << stlTasks.getNumbers().size() << endl;
+                cout << "Елементів list: "
+                    << stlTasks.getValues().size() << endl;
+                cout << "Студентів у map: "
+                    << stlTasks.getStudents().size() << endl;
+
+                break;
+            }
+
+            case 6: {
+                if (!stlTasks.isLoaded()) {
+                    throw runtime_error("Спочатку завантажте дані STL (пункт 5).");
+                }
+
+                cout << "\nЗАВДАННЯ 1. ПЕРЕВІРКА ДУБЛІКАТІВ (VECTOR)\n";
+                cout << "Елементи вектора: ";
+
+                const vector<int>& nums = stlTasks.getNumbers();
+
+                for (vector<int>::const_iterator it = nums.begin();
+                    it != nums.end(); ++it) {
+                    cout << *it << " ";
+                }
+
+                cout << "\nЧи є дублікати? ";
+
+                if (stlTasks.hasDuplicates()) {
+                    cout << "Так\n";
+                }
+                else {
+                    cout << "Ні\n";
+                }
+
+                break;
+            }
+
+            case 7: {
+                if (!stlTasks.isLoaded()) {
+                    throw runtime_error("Спочатку завантажте дані STL (пункт 5).");
+                }
+
+                cout << "\nЗАВДАННЯ 2. ЗМІНА ВІД'ЄМНИХ ЕЛЕМЕНТІВ (LIST)\n";
+                cout << "Список до зміни: ";
+
+                const list<int>& before = stlTasks.getValues();
+
+                for (list<int>::const_iterator it = before.begin();
+                    it != before.end(); ++it) {
+                    cout << *it << " ";
+                }
+
+                stlTasks.replaceNegatives();
+
+                cout << "\nСписок після зміни: ";
+
+                const list<int>& after = stlTasks.getValues();
+
+                for (list<int>::const_iterator it = after.begin();
+                    it != after.end(); ++it) {
+                    cout << *it << " ";
+                }
+
+                cout << endl;
+
+                break;
+            }
+
+            case 8: {
+                if (!stlTasks.isLoaded()) {
+                    throw runtime_error("Спочатку завантажте дані STL (пункт 5).");
+                }
+
+                cout << "\nЗАВДАННЯ 3. ПОШУК СТУДЕНТІВ (MAP)\n";
+                cout << "\nУСІ СТУДЕНТИ ТА ОЦІНКИ:\n";
+
+                const map<string, int>& students = stlTasks.getStudents();
+
+                for (map<string, int>::const_iterator it = students.begin();
+                    it != students.end(); ++it) {
+                    cout << it->first << " - " << it->second << endl;
+                }
+
+                cout << "\nВведіть мінімальну оцінку: ";
+
+                string scoreLine;
+
+                if (!getline(cin, scoreLine)) {
+                    throw runtime_error("Помилка введення оцінки.");
+                }
+
+                istringstream scoreInput(scoreLine);
+                int threshold;
+                char trailing;
+
+                if (!(scoreInput >> threshold) || (scoreInput >> trailing)) {
+                    throw invalid_argument("Необхідно ввести цілу оцінку.");
+                }
+
+                vector<string> found =
+                    stlTasks.findStudentsAtLeast(threshold);
+
+                cout << "\nСТУДЕНТИ З ОЦІНКОЮ НЕ НИЖЧЕ "
+                    << threshold << ":\n";
+
+                if (found.empty()) {
+                    cout << "Таких студентів немає.\n";
+                }
+                else {
+                    for (vector<string>::const_iterator it = found.begin();
+                        it != found.end(); ++it) {
+                        cout << *it << endl;
+                    }
+                }
+
                 break;
             }
 

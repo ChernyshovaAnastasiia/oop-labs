@@ -1,0 +1,10 @@
+5
+3 7 3 9 4
+6
+-5 2 -8 0 7 -1
+5
+Anna 95
+Bohdan 72
+Iryna 88
+Marta 64
+Oleh 91

@@ -125,12 +125,15 @@
   <ItemGroup>
     <ClCompile Include="Lab5.cpp" />
     <ClCompile Include="Number.cpp" />
+    <ClCompile Include="StlTasks.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Number.h" />
+    <ClInclude Include="StlTasks.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="numbers.txt" />
+    <Text Include="stl_data.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
