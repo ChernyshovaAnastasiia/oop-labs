@@ -7,6 +7,6 @@ private:
 
 public:
     void saveArray(const DynamicArray& array) const;
-    void appendSum(const long long total) const;
-    void display(ostream& output) const;
+    bool readArray(DynamicArray& array, long long& savedSum) const;
+    long long appendSum() const;
 };

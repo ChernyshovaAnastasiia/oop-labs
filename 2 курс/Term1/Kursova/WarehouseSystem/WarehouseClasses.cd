@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Sklad">
+    <Position X="7.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABAAICAAAAAAAACAAAARAAQAAAACCCAIBMAAAAgAA=</HashCode>
+      <FileName>Sklad.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Elektronika">
+    <Position X="4.25" Y="6" Width="2" />
+    <TypeIdentifier>
+      <HashCode>ABEAAAAIAAAAAAAAACAIAgABQAAEAIACACAEAAAAAAA=</HashCode>
+      <FileName>Elektronika.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Odyag">
+    <Position X="7.5" Y="6" Width="2" />
+    <TypeIdentifier>
+      <HashCode>DIAAAAACAAAAKACAAAAAAAQAQAAEAAAAAAAEgABAAAA=</HashCode>
+      <FileName>Odyag.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ProduktyKharchuvannya">
+    <Position X="10.75" Y="6" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAAAAAAAAAAAAQAAIQAAAAEAAAAiEACAEAAE=</HashCode>
+      <FileName>ProduktyKharchuvannya.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SkladManager">
+    <Position X="13.75" Y="5.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AEABAAgAAAAAAgBABAJAAAAgAGAAACAAAAA4BAAEAAg=</HashCode>
+      <FileName>SkladManager.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

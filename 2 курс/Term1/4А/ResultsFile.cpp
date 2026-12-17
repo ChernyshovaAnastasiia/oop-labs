@@ -6,71 +6,87 @@
 using namespace std;
 
 void ResultsFile::saveArray(const DynamicArray& array) const {
+    if (array.getSize() == 0) {
+        throw logic_error("Спочатку створіть або зчитайте масив.");
+    }
+
     ofstream file(fileName, ios::trunc);
 
     if (!file) {
-        throw runtime_error(
-            "Не вдалося відкрити results.txt для запису."
-        );
+        throw runtime_error("Не вдалося відкрити results.txt для запису.");
     }
 
-    file << "Масив:";
+    file << array.getSize() << '\n';
     array.write(file);
     file << '\n';
 
     file.close();
 
     if (!file) {
-        throw runtime_error(
-            "Не вдалося зберегти масив у results.txt."
-        );
+        throw runtime_error("Помилка запису масиву у results.txt.");
     }
 }
 
-void ResultsFile::appendSum(const long long total) const {
-    ofstream file(fileName, ios::app);
-
-    if (!file) {
-        throw runtime_error(
-            "Не вдалося відкрити results.txt для дозапису."
-        );
-    }
-
-    file << "Сума: " << total << '\n';
-
-    file.close();
-
-    if (!file) {
-        throw runtime_error(
-            "Не вдалося дозаписати суму в results.txt."
-        );
-    }
-}
-
-void ResultsFile::display(ostream& output) const {
+bool ResultsFile::readArray(DynamicArray& array, long long& savedSum) const {
     ifstream file(fileName);
 
     if (!file) {
-        throw runtime_error(
-            "Не вдалося відкрити results.txt для читання."
-        );
+        throw runtime_error("Не вдалося відкрити results.txt для читання.");
     }
 
-    string line;
+    const int count = DynamicArray::readInteger(file);
 
-    while (getline(file, line)) {
-        output << line << '\n';
+    array.fill(file, count);
+
+    string label;
+
+    if (!(file >> label)) {
+        if (file.eof() && !file.bad()) {
+            return false;
+        }
+
+        throw runtime_error("Помилка читання results.txt.");
+    }
+
+    if (label != "Сума:" || !(file >> savedSum)) {
+        throw runtime_error("Неправильний запис суми у results.txt.");
+    }
+
+    string extra;
+
+    if (file >> extra) {
+        throw runtime_error("Після суми у файлі знайдено зайві дані.");
     }
 
     if (file.bad() || !file.eof()) {
-        throw runtime_error(
-            "Помилка під час читання results.txt."
-        );
+        throw runtime_error("Помилка читання results.txt.");
     }
 
-    if (!output) {
-        throw runtime_error(
-            "Не вдалося вивести вміст файлу."
-        );
+    return true;
+}
+
+long long ResultsFile::appendSum() const {
+    DynamicArray fileArray;
+    long long savedSum = 0;
+
+    if (readArray(fileArray, savedSum)) {
+        throw logic_error("Суму вже дозаписано у results.txt.");
     }
+
+    const long long total = fileArray.sum();
+
+    ofstream file(fileName, ios::app);
+
+    if (!file) {
+        throw runtime_error("Не вдалося відкрити results.txt для дозапису.");
+    }
+
+    file << "Сума: " << total << '\n';
+    file.close();
+
+    if (!file) {
+        throw runtime_error("Помилка дозапису суми у results.txt.");
+    }
+
+    return total;
 }
